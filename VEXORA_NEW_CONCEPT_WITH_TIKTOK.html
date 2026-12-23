@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="VEXORA — независимая команда разработки игр и цифровых проектов.">
+<title>VEXORA — Independent Creative Studio</title>
+<style>
+:root{--bg:#080808;--paper:#f2f1ed;--white:#fff;--muted:#9a9a96;--line:#292927;--soft:#151514;--max:1240px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:#eee;color:#090909}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topline{height:4px;background:var(--paper)}
+header{position:sticky;top:0;z-index:50;background:rgba(8,8,8,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:900;letter-spacing:.18em}
+.logo-mark{width:32px;height:32px;border:1px solid #777;display:grid;place-items:center;font-size:13px;letter-spacing:-.1em}
+.navlinks{display:flex;align-items:center;gap:25px;color:#aaa;font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:#fff}
+.nav-action{border:1px solid #777;padding:12px 15px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.nav-action:hover{background:#eee;color:#090909;border-color:#eee}
+.menu-toggle{display:none;background:none;border:1px solid #555;color:#fff;padding:9px 12px}
+.hero{padding:100px 0 70px;min-height:650px;display:flex;align-items:center}
+.hero-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:30px}
+.kicker,.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#aaa}
+.hero-index{font-size:10px;color:#777;letter-spacing:.16em}
+.hero h1{font-size:clamp(76px,14vw,190px);line-height:.76;letter-spacing:-.105em;margin:0;font-weight:900}
+.hero h1 span{display:block;color:#777;font-weight:400;margin-left:14vw}
+.hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-top:65px}
+.hero-copy{max-width:490px;color:#aaa;font-size:15px;line-height:1.8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:15px 17px;background:var(--paper);color:#090909;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--paper);transition:.22s}
+.btn:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;color:#eee;border-color:#555}
+.btn.ghost:hover{background:#eee;color:#090909;border-color:#eee}
+.hero-stamp{justify-self:end;width:min(100%,390px);border:1px solid #383836;padding:24px;position:relative;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.hero-stamp:before{content:"V.";font-size:110px;line-height:.8;font-weight:900;letter-spacing:-.12em;color:#eee}
+.hero-stamp small{color:#888;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:17px 0;color:#777;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.marquee span{display:inline-block;padding-left:100%;animation:marquee 24s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+section.content-section{padding:105px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:130px 1fr;gap:25px;margin-bottom:48px}
+.section-no{font-size:11px;color:#777;letter-spacing:.15em;padding-top:12px}
+.section-title h2{font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:-.075em;margin:0 0 20px;font-weight:800}
+.section-title p{max-width:580px;color:#999;font-size:14px;line-height:1.8;margin:0}
+.about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.about-statement{border:1px solid #555;padding:34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.about-statement strong{font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:-.06em;max-width:560px}
+.about-statement p{max-width:490px;color:#999;line-height:1.8;font-size:13px;margin:25px 0 0}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333;border:1px solid #333}
+.point{background:#101010;padding:25px;min-height:130px}
+.point b{display:block;font-size:24px;margin-bottom:20px;font-weight:400}
+.point span{font-size:11px;color:#aaa;letter-spacing:.06em}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.project{border:1px solid #333;min-height:330px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.project:hover{border-color:#999;transform:translateY(-3px)}
+.project-visual{height:170px;display:flex;align-items:center;justify-content:space-between;padding:25px;background:#111;border-bottom:1px solid #292929;position:relative;overflow:hidden}
+.project-visual:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #454545;border-radius:50%;right:7%;top:-75px;box-shadow:0 0 0 25px #151515,0 0 0 26px #393939,0 0 0 55px #111,0 0 0 56px #333}
+.project-code{font-size:11px;letter-spacing:.18em;color:#888;z-index:1}
+.project-glyph{font-size:60px;font-weight:900;letter-spacing:-.1em;z-index:1}
+.project-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.project-meta{display:flex;justify-content:space-between;gap:12px;color:#888;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.project h3{font-size:27px;letter-spacing:-.06em;margin:19px 0 10px}
+.project p{color:#999;font-size:12px;line-height:1.75;margin:0;max-width:500px}
+.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}
+.project-date{font-size:10px;color:#777}
+.project-open{border:0;border-bottom:1px solid #777;padding:0 0 5px;background:none;color:#eee;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.project-open:hover{color:#999}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #383838}
+.stat{padding:28px;border-right:1px solid #383838}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:clamp(48px,7vw,86px);font-weight:400;letter-spacing:-.09em}
+.stat span{display:block;margin-top:12px;color:#999;font-size:11px;line-height:1.6;max-width:180px}
+.roadmap{border-top:1px solid #383838}
+.roadmap-item{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:25px 0;border-bottom:1px solid #383838}
+.roadmap-status{font-size:9px;color:#999;letter-spacing:.16em;text-transform:uppercase;padding-top:7px}
+.roadmap-item h3{font-size:19px;letter-spacing:-.04em;margin:0 0 8px}
+.roadmap-item p{font-size:12px;color:#999;line-height:1.7;margin:0;max-width:650px}
+.news-list{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}
+.news-card{border:1px solid #3b3b39;padding:30px;display:flex;flex-direction:column;min-height:260px;position:relative;overflow:hidden}
+.news-card.featured{background:#eee;color:#090909;border-color:#eee;min-height:340px}
+.news-date{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#888}
+.featured .news-date{color:#555}
+.news-card h3{font-size:clamp(25px,4vw,43px);line-height:.98;letter-spacing:-.065em;margin:35px 0 15px;max-width:590px}
+.news-card p{font-size:12px;line-height:1.8;color:#999;max-width:590px;margin:0}
+.news-card.featured p{color:#555}
+.news-link{margin-top:auto;padding-top:30px;display:inline-flex;align-items:center;gap:20px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;width:max-content;border-bottom:1px solid #888;padding-bottom:6px}
+.featured .news-link{border-color:#444}
+.news-side-note{font-size:10px;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-top:22px}
+.idea-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.idea-intro{color:#999;font-size:13px;line-height:1.8;max-width:350px}
+.idea-form{display:grid;gap:10px}
+.idea-form input,.idea-form textarea{width:100%;background:#101010;border:1px solid #393939;padding:16px;color:#fff;outline:none;font-size:12px}
+.idea-form input:focus,.idea-form textarea:focus{border-color:#aaa}
+.idea-form textarea{min-height:130px;resize:vertical}
+.idea-form button{cursor:pointer;justify-self:start}
+.idea-note{font-size:10px;color:#777;line-height:1.6}
+.team-band{border:1px solid #444;padding:38px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.team-band h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.07em;line-height:.95;margin:15px 0}
+.team-band p{max-width:560px;color:#999;font-size:12px;line-height:1.8;margin:0}
+.team-word{font-size:clamp(28px,5vw,60px);font-weight:900;letter-spacing:-.09em;color:#777}
+.contact-panel{padding:60px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.contact-panel h2{font-size:clamp(45px,8vw,100px);line-height:.85;letter-spacing:-.09em;margin:20px 0 0}
+.contact-panel p{font-size:12px;line-height:1.8;color:#999;max-width:320px}
+footer{padding:25px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:10px;letter-spacing:.08em}
+.footer-inner a:hover{color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);z-index:100;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-box{width:min(600px,100%);max-height:85vh;overflow:auto;background:#101010;border:1px solid #555;padding:30px;position:relative}
+.modal-close{position:absolute;right:15px;top:12px;background:none;border:1px solid #555;color:#fff;font-size:23px;width:38px;height:38px;cursor:pointer}
+.modal-box h2{font-size:36px;letter-spacing:-.07em;margin:25px 40px 12px 0}
+.modal-box p,.modal-box li{color:#aaa;font-size:13px;line-height:1.8}
+.modal-meta{display:flex;gap:8px;flex-wrap:wrap}
+.modal-meta span{border:1px solid #444;padding:7px 9px;font-size:9px;color:#bbb}
+@media(max-width:850px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 24px;background:#0b0b0b;border-bottom:1px solid #333;flex-direction:column;align-items:flex-start;gap:20px}
+ .navlinks.open{display:flex}.menu-toggle{display:block}.nav-action{display:none}
+ .hero{padding:70px 0 55px;min-height:0}.hero h1{font-size:clamp(72px,17vw,130px)}
+ .hero-bottom{grid-template-columns:1fr;gap:30px;margin-top:48px}.hero-stamp{justify-self:start;width:100%;min-height:150px}
+ .section-head{grid-template-columns:55px 1fr}.about-layout,.idea-layout{grid-template-columns:1fr}
+ .projects-grid{grid-template-columns:1fr}.news-list{grid-template-columns:1fr}
+ .news-card.featured{min-height:300px}.roadmap-item{grid-template-columns:120px 1fr}
+ .contact-panel{align-items:flex-start;flex-direction:column}.team-band{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 32px)}.nav{height:66px}.navlinks{top:66px}
+ .hero-top{margin-bottom:25px}.hero h1{font-size:19vw}.hero h1 span{margin-left:9vw}
+ .hero-bottom{margin-top:38px}.hero-copy{font-size:13px}
+ section.content-section{padding:72px 0}
+ .section-head{grid-template-columns:1fr;gap:10px;margin-bottom:30px}
+ .section-title h2{font-size:42px}.about-statement{padding:24px;min-height:230px}
+ .about-points{grid-template-columns:1fr 1fr}.point{padding:18px;min-height:120px}
+ .project-visual{height:140px}.project-body{padding:20px}.project h3{font-size:24px}
+ .stats-row{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid #383838;padding:22px}.stat:last-child{border-bottom:0}
+ .stat strong{font-size:60px}.roadmap-item{grid-template-columns:1fr;gap:10px;padding:20px 0}
+ .news-card{padding:23px}.news-card h3{font-size:32px;margin:28px 0 12px}
+ .idea-layout{gap:20px}.team-band{padding:25px}.contact-panel h2{font-size:58px}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home"><span class="logo-mark">V.</span><span>VEXORA</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#about">Студия</a><a href="#projects">Проекты</a><a href="#stats">Цифры</a><a href="#roadmap">Планы</a><a href="#news">Новости</a><a href="#ideas">Идея</a><a href="#links">Ссылки</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="nav-action" href="https://t.me/DevHOBA" target="_blank" rel="noopener">Связаться ↗</a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap">
+  <div class="hero-top"><span class="kicker">Independent creative studio</span><span class="hero-index">EST. 2026 / UKRAINE</span></div>
+  <h1>WE MAKE<span>IDEAS REAL.</span></h1>
+  <div class="hero-bottom">
+   <div><p class="hero-copy">VEXORA — независимая команда, которая превращает идеи в игры и цифровые продукты. Исследуем, проектируем, создаём и выпускаем собственные проекты.</p><div class="hero-actions"><a class="btn" href="#projects">Исследовать проекты <b>↘</b></a><a class="btn ghost" href="https://t.me/DevHOBA" target="_blank" rel="noopener">Написать нам ↗</a></div></div>
+   <div class="hero-stamp"><small>VEXORA / CREATIVE DIVISION</small><small>Games · Software · Experiments</small></div>
+  </div>
+ </div>
+</section>
+<div class="marquee"><span>VEXORA — IDEAS INTO PROJECTS — GAME DEVELOPMENT — DIGITAL EXPERIMENTS — VEXORA — IDEAS INTO PROJECTS —</span></div>
+
+<section class="content-section" id="about"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">01 / О НАС</div><div class="section-title"><h2>Создаём то,<br>чего ещё нет.</h2><p>Мы объединены интересом к разработке игр и цифровых продуктов. Для нас каждый проект — возможность проверить идею, найти собственное решение и сделать полезный продукт.</p></div></div>
+ <div class="about-layout">
+  <div class="about-statement reveal"><span class="eyebrow">Наш подход</span><div><strong>Меньше шаблонов.<br>Больше собственных идей.</strong><p>От первых набросков до работающего продукта — мы уделяем внимание механикам, интерфейсу и пользовательскому опыту.</p></div></div>
+  <div class="about-points reveal"><div class="point"><b>01</b><span>Создаём собственные проекты</span></div><div class="point"><b>02</b><span>Проверяем новые концепции</span></div><div class="point"><b>03</b><span>Развиваем готовые продукты</span></div><div class="point"><b>04</b><span>Ищем нестандартные решения</span></div></div>
+ </div>
+</div></section>
+
+<section class="content-section" id="projects"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">02 / РАБОТЫ</div><div class="section-title"><h2>Проекты<br>в движении.</h2><p>Каждая разработка начинается с идеи. Здесь собраны выпущенные продукты, текущие разработки и направления, над которыми работает VEXORA.</p></div></div>
+ <div class="projects-grid">
+  <article class="project reveal"><div class="project-visual"><span class="project-code">PROJECT / 001</span><span class="project-glyph">♟</span></div><div class="project-body"><div class="project-meta"><span>Игра / Обучение</span><span>Выпущен</span></div><h3>SENTY CHESS</h3><p>Шахматное приложение с игрой против ИИ, тренерами, уроками, заданиями и настройкой профиля.</p><div class="project-foot"><span class="project-date">Релиз · 16.12.2026</span><button class="project-open" data-project="chess">О проекте ↗</button></div></div></article>
+  <article class="project reveal"><div class="project-visual"><span class="project-code">PROJECT / 002</span><span class="project-glyph">OS</span></div><div class="project-body"><div class="project-meta"><span>Система / Интерфейс</span><span>Выпущен</span></div><h3>OSHOBA</h3><p>Самостоятельная операционная система с системными приложениями, инструментами и плавными анимациями.</p><div class="project-foot"><span class="project-date">Релиз · 06.12.2026</span><button class="project-open" data-project="oshoba">О проекте ↗</button></div></div></article>
+  <article class="project reveal"><div class="project-visual"><span class="project-code">PROJECT / 003</span><span class="project-glyph">A.</span></div><div class="project-body"><div class="project-meta"><span>Коммуникации</span><span>Готовится к выпуску</span></div><h3>AetherGram</h3><p>Офлайн-мессенджер с контактами, профилем, звёздами и подарками.</p><div class="project-foot"><span class="project-date">Публичный выпуск готовится</span><button class="project-open" data-project="aether">О проекте ↗</button></div></div></article>
+  <article class="project reveal"><div class="project-visual"><span class="project-code">PROJECT / 004</span><span class="project-glyph">GS</span></div><div class="project-body"><div class="project-meta"><span>Игра / Экшен</span><span>В разработке</span></div><h3>Greating Shooter</h3><p>Игровой проект, который проходит тестирование и рассчитан в том числе на слабые устройства.</p><div class="project-foot"><span class="project-date">Планируемый релиз · 05–10.01.2027</span><button class="project-open" data-project="shooter">О проекте ↗</button></div></div></article>
+  <article class="project reveal"><div class="project-visual"><span class="project-code">DIRECTION / 005</span><span class="project-glyph">+</span></div><div class="project-body"><div class="project-meta"><span>Исследования</span><span>В разработке</span></div><h3>Новые игровые идеи</h3><p>Разрабатываем новые концепции. Названия и подробности появятся после официальных анонсов.</p><div class="project-foot"><span class="project-date">Следите за обновлениями</span><span class="project-date">SOON</span></div></div></article>
+  <article class="project reveal"><div class="project-visual"><span class="project-code">DIRECTION / 006</span><span class="project-glyph">⌘</span></div><div class="project-body"><div class="project-meta"><span>Цифровые продукты</span><span>Эксперименты</span></div><h3>Digital projects</h3><p>Эксперименты с интерфейсами, интерактивными продуктами и новыми цифровыми форматами.</p><div class="project-foot"><span class="project-date">Больше информации позже</span><span class="project-date">SOON</span></div></div></article>
+ </div>
+</div></section>
+
+<section class="content-section" id="stats"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">03 / СТАТИСТИКА</div><div class="section-title"><h2>В цифрах.</h2><p>Текущий статус опубликованных и готовящихся проектов VEXORA.</p></div></div>
+ <div class="stats-row reveal"><div class="stat"><strong>06</strong><span>Проектов и направлений в портфолио</span></div><div class="stat"><strong>02</strong><span>Выпущенных проекта — SENTY CHESS и OSHOBA</span></div><div class="stat"><strong>02</strong><span>Проекта готовятся к публичному выпуску</span></div></div>
+</div></section>
+
+<section class="content-section" id="roadmap"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">04 / ROADMAP</div><div class="section-title"><h2>Что дальше?</h2><p>Основные этапы развития команды и наших проектов.</p></div></div>
+ <div class="roadmap">
+  <article class="roadmap-item reveal"><div class="roadmap-status">Завершено / 12.2026</div><div><h3>Релизы SENTY CHESS и OSHOBA</h3><p>Оба проекта вышли в декабре 2026 года. Дальше — развитие и обновления.</p></div></article>
+  <article class="roadmap-item reveal"><div class="roadmap-status">В разработке</div><div><h3>Greating Shooter</h3><p>Подготовка новой игры к релизу. Планируемая дата выхода: 5–10 января 2027.</p></div></article>
+  <article class="roadmap-item reveal"><div class="roadmap-status">Готовится к выпуску</div><div><h3>AetherGram</h3><p>Подготовка офлайн-мессенджера к публичной публикации в Telegram-канале команды.</p></div></article>
+  <article class="roadmap-item reveal"><div class="roadmap-status">Следующий этап</div><div><h3>Новая игра VEXORA</h3><p>Готовим ещё одну игровую разработку. Название и подробности объявим отдельно.</p></div></article>
+  <article class="roadmap-item reveal"><div class="roadmap-status">В планах</div><div><h3>Новые проекты и обновления</h3><p>Будем расширять портфолио и делиться новыми идеями на сайте.</p></div></article>
+ </div>
+</div></section>
+
+<section class="content-section" id="news"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">05 / ОБНОВЛЕНИЯ</div><div class="section-title"><h2>Новости<br>VEXORA.</h2><p>Анонсы, заметки о разработке и важные события команды.</p></div></div>
+ <div class="news-list">
+  <article class="news-card featured reveal"><div class="news-date">АНОНС / GREATING SHOOTER / ДЕКАБРЬ 2026</div><h3>Следующий этап — Greating Shooter v2.0</h3><p>После выхода версии v1.0b, запланированного на 5–10 января 2027 года, команда рассчитывает подготовить v2.0 до марта 2027-го — возможно, даже раньше. Следите за новыми анонсами и спойлерами.</p><a class="news-link" href="https://t.me/studioVEXORA/114" target="_blank" rel="noopener noreferrer">Подробнее тут <span>↗</span></a><div class="news-side-note">Открыть оригинальную публикацию в Telegram</div></article>
+  <article class="news-card reveal"><div class="news-date">ТЕСТИРОВАНИЕ / ДЕКАБРЬ 2026</div><h3>Тесты OSHOBA и Greating Shooter</h3><p>Проверили два проекта: в OSHOBA почти всё работает, а в Greating Shooter продолжаем разбираться с созданием 3D-карт. Есть новогодние спойлеры и планы по развитию.</p><a class="news-link" href="https://t.me/studioVEXORA/107" target="_blank" rel="noopener noreferrer">Подробнее ↗</a></article>
+  <article class="news-card reveal"><div class="news-date">ОБНОВЛЕНИЕ / ДЕКАБРЬ 2026</div><h3>Сайт VEXORA стал больше</h3><p>Добавили статистику, дорожную карту, новости и возможность отправить команде идею для будущего проекта.</p><span class="news-side-note">VEXORA WEBSITE</span></article>
+ </div>
+</div></section>
+
+<section class="content-section" id="ideas"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">06 / ВАША ИДЕЯ</div><div class="section-title"><h2>Есть идея?<br>Расскажите.</h2><p>Предложите концепцию игры, функцию или улучшение для одного из проектов VEXORA.</p></div></div>
+ <div class="idea-layout"><p class="idea-intro reveal">Мы открыты к предложениям. Заполните форму — Telegram откроется с подготовленным сообщением, которое можно проверить и отправить команде.</p>
+ <form class="idea-form reveal" id="ideaForm"><input id="ideaName" type="text" maxlength="60" placeholder="Ваше имя (необязательно)"><input id="ideaTitle" type="text" maxlength="100" placeholder="Название идеи" required><textarea id="ideaText" maxlength="1500" placeholder="Опишите вашу идею..." required></textarea><button class="btn" type="submit">Отправить идею <span>↗</span></button><div class="idea-note">Сообщение не отправляется автоматически — вы сможете проверить его в Telegram.</div></form></div>
+</div></section>
+
+<section class="content-section" id="team"><div class="wrap"><div class="team-band reveal"><div><div class="eyebrow">07 / КОМАНДА</div><h2>Одна команда.<br>Общее направление.</h2><p>За каждым проектом стоит работа команды VEXORA. Сейчас мы оставляем персональные профили участников за кадром, чтобы сосредоточить внимание на наших разработках.</p></div><div class="team-word">VEXORA®</div></div></div></section>
+
+
+<section class="content-section" id="links"><div class="wrap">
+ <div class="section-head reveal"><div class="section-no">08 / НАШИ ССЫЛКИ</div><div class="section-title"><h2>VEXORA<br>в сети.</h2><p>Следите за новостями команды и нашими публикациями на официальных площадках.</p></div></div>
+ <div class="stats-row reveal" style="grid-template-columns:repeat(2,1fr)">
+  <a class="stat" href="https://t.me/DevHOBA" target="_blank" rel="noopener noreferrer" style="display:block;transition:background .2s"><span class="eyebrow">TELEGRAM</span><strong style="font-size:clamp(28px,4vw,48px);letter-spacing:-.06em">Канал ↗</strong><span>Новости, анонсы и публикации VEXORA</span></a>
+  <a class="stat" href="https://www.tiktok.com/@vexora.command" target="_blank" rel="noopener noreferrer" style="display:block;transition:background .2s"><span class="eyebrow">TIKTOK</span><strong style="font-size:clamp(28px,4vw,48px);letter-spacing:-.06em">@vexora.command ↗</strong><span>Видео и короткие обновления команды</span></a>
+ </div>
+</div></section>
+
+<section class="content-section" id="contacts"><div class="wrap"><div class="contact-panel reveal"><div><div class="eyebrow">09 / CONTACT</div><h2>Будем<br>на связи.</h2></div><div><p>Есть вопрос, предложение или хотите следить за нашими обновлениями? Напишите команде VEXORA в Telegram.</p><a class="btn" href="https://t.me/DevHOBA" target="_blank" rel="noopener">Открыть Telegram ↗</a></div></div></div></section>
+</main>
+
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="modal-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow" id="modalStatus"></div><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><p id="modalDescription"></p><ul id="modalDetails"></ul><p id="modalNote"></p></div></div>
+
+<footer><div class="wrap footer-inner"><a class="logo" href="#home"><span class="logo-mark">V.</span>VEXORA</a><span>© <span id="year"></span> VEXORA. ALL RIGHTS RESERVED.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://t.me/DevHOBA" target="_blank" rel="noopener">TELEGRAM ↗</a><a href="https://www.tiktok.com/@vexora.command" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a></span></div></footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const menuToggle=document.getElementById('menuToggle'),navlinks=document.getElementById('navlinks');
+menuToggle.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰'});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuToggle.textContent='☰';menuToggle.setAttribute('aria-expanded','false')}));
+document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('ideaName').value.trim()||'Не указано';const title=document.getElementById('ideaTitle').value.trim();const idea=document.getElementById('ideaText').value.trim();const message=`Привет! Хочу предложить идею для VEXORA.%0A%0AОт: ${encodeURIComponent(name)}%0AИдея: ${encodeURIComponent(title)}%0AОписание: ${encodeURIComponent(idea)}`;window.open('https://t.me/DevHOBA?text='+message,'_blank','noopener')});
+const projectInfo={
+ chess:{status:'ВЫПУЩЕН · VERSION 1.0',title:'SENTY CHESS',meta:['Релиз: 16 декабря 2026','Шахматное приложение'],description:'SENTY CHESS — шахматное приложение VEXORA для игры и обучения.',details:['Игра против искусственного интеллекта.','Шахматные тренеры и обучающие уроки.','Задания для тренировки навыков.','Настройки профиля и рейтинга Elo.','Три режима: стандарт — 10 минут, блиц — 5 минут, пуля — 1 минута.'],note:'Проект выпущен в версии 1.0.'},
+ oshoba:{status:'ВЫПУЩЕН · VERSION 1.0',title:'OSHOBA',meta:['Релиз: 6 декабря 2026','Операционная система'],description:'OSHOBA — проект VEXORA в формате операционной системы с набором системных приложений и функций.',details:['Встроенные системные приложения.','Разнообразные функции и инструменты.','Плавные интерфейсные анимации.'],note:'Совместимость зависит от устройства.'},
+ aether:{status:'ГОТОВИТСЯ К ВЫПУСКУ',title:'AetherGram',meta:['Офлайн-мессенджер','Публичный выпуск готовится'],description:'AetherGram — офлайн-мессенджер. Публичная публикация в Telegram-канале команды ещё впереди.',details:['Контакты и канал команды.','Профиль пользователя.','Звёзды и подарки.','Возможность обмениваться подарками.'],note:'Публичная дата выхода и номер версии пока не объявлены.'},
+ shooter:{status:'В РАЗРАБОТКЕ',title:'Greating Shooter',meta:['Планируемый релиз: 5–10 января 2027','Проходит тестирование'],description:'Greating Shooter — игровой проект VEXORA, который команда тестирует на разных устройствах.',details:['Проект рассчитан в том числе на слабые ПК и телефоны.','Команда проверяет производительность и стабильность.'],note:'Фактическая производительность зависит от устройства и настроек.'}
+};
+const modal=document.getElementById('projectModal');
+function closeModal(){modal.classList.remove('open')}
+document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>{const d=projectInfo[btn.dataset.project];if(!d)return;document.getElementById('modalStatus').textContent=d.status;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalMeta').innerHTML=d.meta.map(x=>`<span>${x}</span>`).join('');document.getElementById('modalDescription').textContent=d.description;document.getElementById('modalDetails').innerHTML=d.details.map(x=>`<li>${x}</li>`).join('');document.getElementById('modalNote').textContent=d.note;modal.classList.add('open')}));
+modal.querySelector('.modal-close').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+</script>
+</body>
+</html>
